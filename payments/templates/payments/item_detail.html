@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buy {{ item.name }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'payments/css/app.css' %}" />
+    <script src="https://js.stripe.com/v3/" defer></script>
+    <script src="{% static 'payments/js/item_checkout.js' %}" defer></script>
+  </head>
+  <body
+    class="page"
+    data-item-id="{{ item.id }}"
+    data-stripe-publishable-key="{{ stripe_publishable_key }}"
+    data-buy-url="{% url 'buy-item' item.id %}"
+  >
+    <main class="container">
+      <section class="card">
+        <p class="eyebrow">Stripe checkout demo</p>
+        <h1>{{ item.name }}</h1>
+        <p class="description">{{ item.description|default:"No description provided." }}</p>
+        <p class="price">{{ display_price }} {{ item.currency|upper }}</p>
+        <button id="buy-button" class="btn" type="button" {% if not stripe_publishable_key %}disabled{% endif %}>
+          Buy now
+        </button>
+        <p id="error-message" class="error-message"></p>
+      </section>
+    </main>
+  </body>
+</html>
